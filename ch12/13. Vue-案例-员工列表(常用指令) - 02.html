@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>学习辅助系统</title>
+    <style> 
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd; /* 边框 */
+            padding: 8px; /* 单元格内边距 */
+            text-align: center; /* 左对齐 */
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .avatar {
+            width: 30px;
+            height: 30px;
+        }
+        #container {
+            width: 80%; /* 宽度为80% */
+            margin: 0 auto; /* 水平居中 */
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <!-- 表格展示区 -->
+        <table>
+            <!-- 表头 -->
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>姓名</th>
+                    <th>性别</th>
+                    <th>头像</th>
+                    <th>职位</th>
+                    <th>入职日期</th>
+                    <th>最后操作时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+
+            <!-- 表格主体内容 -->
+            <tbody>
+                <tr >
+                    <td>101</td>
+                    <td>jack</td>
+                    <td>男</td>
+                    <td><img class="avatar"  src="image/i01.jpg" alt="照片"></td>
+                    <td>班主任 </td>
+                    <td>2020.12.01</td>
+                    <td>2026.11.30</td>
+                    <td class="action-buttons">
+                        <button type="button">编辑</button>
+                        <button type="button">删除</button>
+                    </td>
+                </tr>
+                <tr v-for ="e in empList">
+                    <td>{{e.id}}</td>
+                    <td>{{e.name}}</td>
+                    <td>{{e.gender==1?"男":"女"}}</td>
+                    <td><img class="avatar"  v-bind:src="e.image" alt="照片"></td>
+                    <td>
+                        <span v-if="e.job==1">班主任</span>
+                        <span v-else-if="e.job==2">辅导员</span>
+                        <span v-else-if="e.job==3">专任老师</span>
+                        <span v-else>其他</span>
+                    </td>
+                    <td>{{e.entrydate}}</td>
+                    <td>{{e.updatetime}}</td>
+                    <td class="action-buttons">
+                        <button type="button">编辑</button>
+                        <button type="button">删除</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</div>
+    
+
+    <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+
+    createApp({
+        data() {
+        return {
+            searchForm: { //封装用户输入的查询条件
+                name: '',
+                gender: '',
+                job: ''
+            },
+            empList: [
+            { "id": 1,
+                "name": "谢逊",
+                "image": "image/i01.jpg",
+                "gender": 1,
+                "job": "2",
+                "entrydate": "2023-06-09",
+                "updatetime": "2026-11-30T14:59:38"
+            },
+            {
+                "id": 2,
+                "name": "韦一笑",
+                "image": "image/i02.jpg",
+                "gender": 1,
+                "job": "3",
+                "entrydate": "2020-05-09",
+                "updatetime": "2026-12-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "黛绮丝",
+                "image": "image/i03.jpg",
+                "gender": 2,
+                "job": "4",
+                "entrydate": "2021-06-01",
+                "updatetime": "2026-12-01T00:00:00"
+            }
+            ]
+        }
+        },
+        //方法
+        methods: {
+            search(){
+                //将搜索条件, 输出到控制台
+                console.log(this.searchForm);
+            },
+            clear(){
+                //清空表单项数据
+                this.searchForm = {name:'', gender:'', job:''}
+            }
+        },
+    }).mount('#container')
+    </script>
+
+</body>
+</html>

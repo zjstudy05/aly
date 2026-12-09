@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="myCart">
+        商品1数量:<input type="text" v-model="num1">
+        商品1数量:<input type="text" v-model="price1"><br>
+        商品2数量:<input type="text" v-model="num2">
+        商品2数量:<input type="text" v-model="price2"><br>
+        商品总价：{{total}}
+    </div>
+    <script src="js/vue.global.js"></script>
+    <script>
+        const CounterApp ={
+            data(){
+                return{
+                    num1:1,
+                    price1:10,
+                    num2:2,
+                    price2:20
+                }
+            },
+            computed:{
+                total(){
+                    return this.num1*this.price1+this.num2*this.price2
+                }
+            }
+        }
+        Vue.createApp(CounterApp).mount('#myCart')
+    </script>
+</body>
+</html>

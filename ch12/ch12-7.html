@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="watch-example">
+        <p>
+            请问一个问题，包含英文字符？:
+            <input v-modle="question"/>
+        </p>
+        <p>{{answer}}</p>
+    </div>
+    <script src="js/vue.global.js"></script>
+    <script>
+        const warchExampleVM=Vue.createApp({
+            data(){
+                return {
+                    question:'',
+                    answer:'这是一个好问题。'
+                }
+            },
+            watch:{
+                question(newQuestion,oldQuestion){
+                    if(newQuestion.indexOf('?'>-1)){
+                        this.answer='yes'
+                    }else{
+                        this.answer='no'
+                    }
+                }
+            }
+        }).mount('#watch-example')
+    </script>
+</body>
+</html>
