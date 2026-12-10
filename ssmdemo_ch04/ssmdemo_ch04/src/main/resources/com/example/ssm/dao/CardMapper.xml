@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.ssm.dao.CardMapper">
+
+	<select id="selectAllCardsByPage" resultType="com.example.ssm.model.Card">
+		select id, name, telephone, email, company, post, address,
+		       logoName
+		from cardtable
+		order by id
+		limit #{start}, #{pageSize}
+	</select>
+
+	<select id="selectCardCount" resultType="int">
+		select count(*) from cardtable
+	</select>
+
+	<select id="selectCardById" parameterType="int" resultType="com.example.ssm.model.Card">
+		select id, name, telephone, email, company, post, address,
+		       logoName
+		from cardtable
+		where id = #{id}
+	</select>
+
+	<insert id="addCard" parameterType="com.example.ssm.model.Card"
+	        useGeneratedKeys="true" keyProperty="id">
+		insert into cardtable (name, telephone, email, company, post, address, logoName)
+		values (#{name}, #{telephone}, #{email}, #{company}, #{post}, #{address}, #{logoName})
+	</insert>
+
+	<update id="updateCard" parameterType="com.example.ssm.model.Card">
+		update cardtable
+		set name      = #{name},
+		    telephone = #{telephone},
+		    email     = #{email},
+		    company   = #{company},
+		    post      = #{post},
+		    address   = #{address},
+		    logoName  = #{logoName}
+		where id = #{id}
+	</update>
+
+	<delete id="deleteCardById" parameterType="int">
+		delete from cardtable where id = #{id}
+	</delete>
+
+</mapper>
